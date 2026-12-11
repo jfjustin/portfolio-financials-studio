@@ -1,4 +1,4 @@
-"""A portfolio company's own financial statements -> Lam Capital's
+"""A portfolio company's own financial statements -> the team's
 "Direct Investment Financials" figures.
 
 Portfolio companies report on their own Profit and Loss, Balance Sheet and

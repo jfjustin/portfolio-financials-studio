@@ -142,8 +142,9 @@ class Settings(BaseSettings):
     llm_max_doc_chars: int = 24000  # document text budget sent to the model
     llm_max_image_pages: int = 4    # scanned pages sent as images (vision models)
     # Who "our" investor is in LP statements, so the model reads that investor's
-    # column/row and not the fund total. Comma-separated; matched loosely.
-    lp_names: str = "Lam Research Capital LLC, Lam Research"
+    # column/row and not the fund total. Comma-separated; matched loosely. Each
+    # deployment sets its own investor in LP_NAMES.
+    lp_names: str = "Example Holdings LLC, Example Holdings"
 
     # Customer Microsoft model — Azure OpenAI (runs inside the customer's tenant)
     azure_openai_endpoint: str = ""        # https://<resource>.openai.azure.com

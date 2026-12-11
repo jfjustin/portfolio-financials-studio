@@ -7,12 +7,11 @@ Usage: python3 record_workflow.py <variant> <base_url> <out_dir>
   variant: "deterministic" | "azure"  (controls captions / which fund is
            highlighted for the LLM-suggestion moment)
 
-NOTE: the FILES list below points at real sample report files used in the
-original recording session, kept OUTSIDE this repo on purpose (they're real,
-if partially redacted, fund/company filings -- not something to commit to a
-public repo). Point FILES at your own local reports before running this, or
-at the synthetic fixtures in samples/ (see tools/demo/README.md).
+NOTE: set DEMO_FILES to your own local reports (paths separated by ":"); they
+stay OUTSIDE this public repo on purpose. Without it, the synthetic fixtures
+in samples/ are used (see tools/demo/README.md).
 """
+import os
 import sys
 import time
 from pathlib import Path
@@ -24,15 +23,9 @@ BASE_URL = sys.argv[2]
 OUT_DIR = Path(sys.argv[3])
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-FILES = [
-    "/Users/amgclarkson/Downloads/output/JV Equity Income Loss Fund 1 - 03-31-2026 results - Jun26.xlsx",
-    "/Users/amgclarkson/Lam_Automated_Fin-Tool/resources/JV Equity Income Loss Fund 3 - 03-31-2026 results - Jun26.xlsx",
-    "/Users/amgclarkson/Downloads/output/JV Equity Income Loss Fund 11 - 03-31-2026 results - Jun26.xlsx",
-    "/Users/amgclarkson/Lam_Automated_Fin-Tool/resources/SCU Example - Direct Investment Financials Q1 2026 - Copy(Company Y).csv",
-    "/Users/amgclarkson/Downloads/SCU Example - Direct Investment Financials Q1 2026 - Copy(Company J).csv",
-    "/Users/amgclarkson/Lam_Automated_Fin-Tool/resources/Company W_Consolidated_Financial_Statements_Mar26.xlsx",
-    "/Users/amgclarkson/Lam_Automated_Fin-Tool/resources/Company A_04_Financials_Q1_2026.xlsx",
-]
+SAMPLES = Path(__file__).resolve().parents[2] / "samples"
+FILES = ([f for f in os.environ.get("DEMO_FILES", "").split(os.pathsep) if f]
+         or sorted(str(f) for f in SAMPLES.iterdir() if f.suffix.lower() in (".pdf", ".xlsx", ".xls", ".csv")))
 
 _n = [0]
 def shot(page, label):

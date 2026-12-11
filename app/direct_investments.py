@@ -1,4 +1,4 @@
-"""Lam Capital's quarterly "Direct Investment Financials" report.
+"""The team's quarterly "Direct Investment Financials" report.
 
 Per portfolio company, for each quarter of a calendar year and the full year:
 Budget | Actual for
@@ -8,14 +8,14 @@ Budget | Actual for
 
 Actuals are published (approved) values only: the five figures read from each
 company's own P&L, balance sheet and cash-flow statement. Burn and runway are
-computed with Lam's definitions, never read:
+computed with the team's definitions, never read:
 
     Gross Monthly Burn = Operating Expense ÷ months in the period
     Net Monthly Burn   = −(Operating Cash Flow + CapEx) ÷ months in the period
     Runway             = Ending Cash ÷ monthly burn, in whole months
 
 Budgets are entered by the team (db.budgets). The workbook export reproduces
-Lam's layout: one sheet per company, "<Company>(in $000)", Budget | Actual
+The team's layout: one sheet per company, "<Company>(in $000)", Budget | Actual
 column pairs for Q1'26 … Q4'26 and 2026, figures in $000.
 """
 from __future__ import annotations
@@ -46,7 +46,7 @@ _REPORTED = {"gross_monthly_burn": "gross_monthly_burn", "net_monthly_burn": "ne
 
 
 def derive(m: dict[str, Optional[Decimal]], months: Optional[int]) -> dict[str, Any]:
-    """Burn and runway from the five figures (Lam's definitions)."""
+    """Burn and runway from the five figures (the team's definitions)."""
     opex, ocf, capex, cash = (m.get(k) for k in ("operating_expense", "operating_cash_flow",
                                                   "capex", "ending_cash"))
     gross = opex / months if opex is not None and months else None
@@ -431,7 +431,7 @@ def _checks(act: dict, reported: dict) -> list[str]:
 
 
 # --------------------------------------------------------------------------
-# Workbook export — Lam's layout
+# Workbook export — the team's layout
 # --------------------------------------------------------------------------
 _MONEY_K = '"$"#,##0_);("$"#,##0)'
 _MONTHS = '0" Months"'

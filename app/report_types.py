@@ -26,7 +26,7 @@ class Unit(str, Enum):
 class MetricCategory(str, Enum):
     """Grouping used to section the human-review screen and the ledger.
 
-    Mirrors how Lam Capital's own reports separate a position's balance from
+    Mirrors how the team's own reports separate a position's balance from
     its P&L movement from its cash-flow (capital in/out) movement.
     """
     ASSET = "asset"                # balances / positions: NAV, cost, fair value, beginning/ending
@@ -266,9 +266,9 @@ DIRECT_INVESTMENT = ReportType(
                    category=MetricCategory.RATIO),
         MetricSpec("irr", "IRR", Unit.PERCENT,
                    ("irr", "internal rate of return"), category=MetricCategory.RATIO),
-        # Portfolio company operating metrics (as opposed to Lam's own cost/FMV
+        # Portfolio company operating metrics (as opposed to our own cost/FMV
         # accounting of the holding, above). Matches the key metrics named in
-        # Lam Capital's quarterly reporting workflow for direct investments.
+        # the team's quarterly reporting workflow for direct investments.
         MetricSpec("revenue", "Revenue", Unit.CURRENCY,
                    ("revenue", "total revenue", "net revenue"),
                    category=MetricCategory.INCOME),
@@ -292,7 +292,7 @@ DIRECT_INVESTMENT = ReportType(
 # --------------------------------------------------------------------------
 # 4b) DIRECT INVESTMENT FINANCIALS — a portfolio company's OWN statements
 #     (profit and loss, balance sheet, statement of cash flows), read into the
-#     five figures of Lam Capital's quarterly "Direct Investment Financials"
+#     five figures of the team's quarterly "Direct Investment Financials"
 #     report. Burn and runway are computed from them (performance.py), never
 #     read. Lines are matched by app/extractors/company.py on whole-line wording
 #     within the right statement; the synonyms below document that wording.

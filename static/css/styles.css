@@ -1,5 +1,5 @@
 /* Portfolio Financials Studio — dashboard. System fonts only (no external calls).
-   Palette: deep navy + teal, echoing Lam Capital's own portfolio-report decks. */
+   Palette: deep navy + teal, echoing the team's own portfolio-report decks. */
 :root {
   --bg: #f4f6f9; --panel: #ffffff; --ink: #141b26; --muted: #5b6676;
   --line: #e4e8ee; --brand: #16233f; --brand-2: #2d4a73; --brand-ink: #ffffff;

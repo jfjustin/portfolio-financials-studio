@@ -1,7 +1,7 @@
 """Portfolio performance analytics — the Direct Investment / Fund Investment
-summary tables and Lam Capital's overall TVPI / DPI / IRR.
+summary tables and the overall TVPI / DPI / IRR.
 
-Mirrors the shape of Lam Capital's own "Portfolio Value" reports (direct
+Mirrors the shape of the team's own "Portfolio Value" reports (direct
 investments: cost / latest FMV / book value / unrealized gain; funds: vintage,
 commit, draw, distribution, balance, QoQ change, total % gain/loss) as closely
 as the extracted data model supports. Built entirely from TRUSTED facts — the
@@ -172,9 +172,9 @@ def direct_investment_summary() -> list[dict[str, Any]]:
 def operating_metrics_summary() -> list[dict[str, Any]]:
     """One row per direct-investment company for its latest quarter with
     approved figures: the portfolio company's OWN performance (Revenue,
-    Operating Cash Flow, CapEx, Ending Cash, Operating Expense) with Lam's
+    Operating Cash Flow, CapEx, Ending Cash, Operating Expense) with the team's
     burn and runway — distinct from `direct_investment_summary()`'s cost/FMV
-    accounting of Lam's stake. See direct_investments.py for the full
+    accounting of our stake. See direct_investments.py for the full
     Budget | Actual report."""
     from . import direct_investments
     out = []
@@ -237,7 +237,7 @@ def fund_summary() -> list[dict[str, Any]]:
             "cumulative_funding": round(cum_funding, 2),
             "cumulative_distributions": round(cum_distributions, 2),
             "commitment": commitments.get(name),
-            "lam_investment_balance": ending,
+            "investment_balance": ending,
             "qoq_change": qoq_change,
             "total_pct_gain_loss": total_gain_pct,
         })
@@ -245,7 +245,7 @@ def fund_summary() -> list[dict[str, Any]]:
 
 
 # --------------------------------------------------------------------------
-# Portfolio-level TVPI / DPI / IRR (Lam Capital overall, across all funds)
+# Portfolio-level TVPI / DPI / IRR (overall, across all funds)
 # --------------------------------------------------------------------------
 def portfolio_performance() -> dict[str, Any]:
     """Aggregate TVPI, DPI, and a money-weighted IRR across all fund entities.

@@ -252,11 +252,11 @@
     });
   }
 
-  // ---------------- Direct Investment Financials (Lam's quarterly report) ----------------
+  // ---------------- Direct Investment Financials (the team's quarterly report) ----------------
   let DIF = null;
   const DIF_BASE = ["revenue", "operating_cash_flow", "capex", "ending_cash", "operating_expense"];
   const DIF_COLS = DIF_BASE.concat(["gross_monthly_burn", "gross_runway", "net_monthly_burn", "net_runway"]);
-  // $000 with negatives in parentheses, as Lam's report prints them
+  // $000 with negatives in parentheses, as the team's report prints them
   const kfmt = v => {
     if (v == null || v === "") return '<span class="muted">—</span>';
     const k = Math.round(Number(v) / 1000);
@@ -606,9 +606,9 @@
     cfApply(table);
   }
 
-  // ---------------- Investment Portfolio (Lam's quarterly report) ----------------
+  // ---------------- Investment Portfolio (the team's quarterly report) ----------------
   let PF = null, PF_ENTITY = null;
-  // in millions, as Lam's report prints them — in the entity's own currency
+  // in millions, as the team's report prints them — in the entity's own currency
   const CCY_SIGN = { USD: "$", EUR: "€", GBP: "£", JPY: "¥", CNY: "¥", KRW: "₩", TWD: "NT$", HKD: "HK$",
                      SGD: "S$", CAD: "C$", AUD: "A$", CHF: "CHF ", SEK: "SEK ", NOK: "NOK ", DKK: "DKK " };
   const sign = ccy => CCY_SIGN[(ccy || "USD").toUpperCase()] || ((ccy || "") + " ");
@@ -1259,8 +1259,8 @@
       toast("Details saved (audit recorded)");
       const lamShare = (PF_ENTITY.fund_level_ids || []);
       if (body.commitment && lamShare.length) {
-        // the fund's report covers the whole fund: with Lam's commitment known,
-        // read it again so Lam's share is worked out
+        // the fund's report covers the whole fund: with our commitment known,
+        // read it again so our share is worked out
         $("#pf-modal").classList.remove("show"); $("#pf-modal-bg").classList.remove("show");
         await rereadFiles(lamShare);
         return;

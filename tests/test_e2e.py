@@ -298,7 +298,7 @@ def statement_formats(samples: Path) -> None:
         r = process_path(lp, allow_duplicate=True)
         by = {f["metric_key"]: f for f in db.get_facts(r["submission_id"])}
         v = lambda k: Decimal(by[k]["value"]) if k in by and by[k]["value"] is not None else None
-        check("Sample Holdings LP" in fake.prompts[-1] or "Lam Research" in fake.prompts[-1],
+        check("Sample Holdings LP" in fake.prompts[-1] or "Example Holdings" in fake.prompts[-1],
               "model is told which investor is ours (LP_NAMES)")
         check(r["report_type"] == "investment_roll_forward" and by["funding"]["currency"] == "EUR"
               and v("funding") == 40000 and v("investment_mtm") == -20000
@@ -736,7 +736,7 @@ def deliverable_helpers() -> None:
           and detect_scale("figures in $ millions") == 1_000_000
           and detect_scale("Total for Income 12,345.67") == 1,
           '"in $000" / "in thousands" / "in millions" are recognised; plain figures are not scaled')
-    r = assemble([], "Lam's pro-rata share of equity income; net change in fair value; holding",
+    r = assemble([], "Our pro-rata share of equity income; net change in fair value; holding",
                  "JV Equity Income Loss Fund 83 - 03-31-2026 results.xlsx", "x", "excel",
                  allow_llm=False)
     check(r.detected_report_type not in ("direct_investment", "company_financials"),
@@ -744,9 +744,9 @@ def deliverable_helpers() -> None:
 
 
 def direct_investment_financials(samples: Path) -> None:
-    """Lam's "Direct Investment Financials": a portfolio company's own P&L,
+    """The team's "Direct Investment Financials": a portfolio company's own P&L,
     balance sheet and cash flow -> the five figures, burn and runway, budgets,
-    and the workbook in Lam's layout."""
+    and the workbook in the team's layout."""
     import io
 
     import openpyxl
@@ -815,7 +815,7 @@ def direct_investment_financials(samples: Path) -> None:
     a = by_co["Company 90A"]["columns"]["2026-Q1"]["actual"]
     check(round(a["gross_monthly_burn"]) == 350000 and a["gross_runway"] == 7
           and round(a["net_monthly_burn"]) == 330000 and a["net_runway"] == 7,
-          "burn and runway by Lam's definitions (opex ÷ 3; −(OCF + CapEx) ÷ 3; cash ÷ burn)")
+          "burn and runway by the team's definitions (opex ÷ 3; −(OCF + CapEx) ÷ 3; cash ÷ burn)")
     check(by_co["Company 90D"]["columns"]["2026-Q1"]["checks"] == [],
           "a finished report's own burn and runway agree with the computation")
     year = by_co["Company 90A"]["columns"]["2026"]["actual"]
@@ -841,19 +841,19 @@ def direct_investment_financials(samples: Path) -> None:
           and [ws.cell(r, 1).value for r in range(3, 12)] == [
               "Revenue", "Operating Cash Flow", "CapEx", "Ending Cash", "Operating Expense",
               "Gross Monthly Burn", "Gross Runway", "Net Monthly Burn", "Net Runway"],
-          "the workbook is Lam's layout: Company(in $000), Q1'26…2026 × Budget | Actual")
+          "the workbook is the team's layout: Company(in $000), Q1'26…2026 × Budget | Actual")
     check(ws["C3"].value == 75 and ws["C4"].value == -960 and ws["C9"].value == 7
           and ws["C9"].number_format == '0" Months"' and ws["B7"].value == 900
           and "$" in ws["C3"].number_format,
-          "figures in $000 with Lam's formats; runway in months; the budget beside the actual")
+          "figures in $000 with the team's formats; runway in months; the budget beside the actual")
     src = [r for r in wb["Sources"].iter_rows(values_only=True) if r and r[0] == "Company 90A"]
     check(any(r[5] == files["qb"].name and r[6] == "Total for Income" for r in src),
           "a Sources sheet names the file and line behind every actual")
 
 
 def investment_portfolio(samples: Path) -> None:
-    """Lam's "Investment Portfolio": approved figures + entered master data ->
-    per-fund sheets in Lam's layout and the linked Summary-Cash Flows sheet."""
+    """The team's "Investment Portfolio": approved figures + entered master data ->
+    per-fund sheets in the team's layout and the linked Summary-Cash Flows sheet."""
     import io
 
     import openpyxl
@@ -919,7 +919,7 @@ def investment_portfolio(samples: Path) -> None:
           and ws["B5"].value == 2019 and ws["B6"].value == 150 and ws["B7"].value == 5
           and ws["B9"].value == 1 and ws["B10"].value == "US/Software"
           and ws["B11"].value == 4.2 and ws["B13"].value == 4 and ws["F13"].value == -1,
-          "fund sheet: Lam's cells (B2 name … B13 drawn, F13 distribution) in $M")
+          "fund sheet: the team's cells (B2 name … B13 drawn, F13 distribution) in $M")
     check(ws["A15"].value == "Latest Stats" and ws["C15"].value == 14 and ws["D15"].value == 40
           and ws["E15"].value == 55 and abs(ws["F15"].value - 0.375) < 1e-9
           and ws["A17"].value == "Invested" and ws["C17"].value == "Drawdown Notice #1",
@@ -929,14 +929,14 @@ def investment_portfolio(samples: Path) -> None:
     check(s["C3"].value == "$B$2" and s["F3"].value == "$B$13"
           and s.cell(row, 3).value == "='Fund 82'!$B$2" and s.cell(row, 6).value == "='Fund 82'!$B$13"
           and s.cell(row, 7).value == "='Fund 82'!$B$9" and s.cell(row, 9).value == "=-'Fund 82'!$F$13",
-          "summary: every fund figure is a reference into its sheet, as in Lam's workbook")
+          "summary: every fund figure is a reference into its sheet, as in the team's workbook")
     labels = {s.cell(r, 3).value: r for r in range(1, s.max_row + 1) if s.cell(r, 3).value}
     check(all(k in labels for k in ("Total Fund Investments", "Total Exited Investments",
                                     "Total Direct Investments", "Cash inflow",
                                     "Actual cash outflow", "Committed investments",
                                     "Total net cash flow"))
           and str(s.cell(labels["Total net cash flow"], 6).value).startswith("=SUM("),
-          "summary: fund, exited and direct sections with Lam's cash-flow totals")
+          "summary: fund, exited and direct sections with the team's cash-flow totals")
     ex = next(r for r in range(1, s.max_row + 1) if s.cell(r, 1).value == "Company 90B"
               and s.cell(r, 4).value == "='Company 90B'!$B$9")
     check(s.cell(ex, 9).value == 6.9, "exited investments carry their proceeds")
@@ -1047,7 +1047,7 @@ def manual_entry(samples: Path) -> None:
               for i in funds["Fund 88"]["issues"]),
           "a quarter whose beginning + activity ≠ ending is flagged")
 
-    # a fund with only a whole-fund report: ask for Lam's commitment, re-read the report
+    # a fund with only a whole-fund report: ask for our commitment, re-read the report
     report = Path(tempfile.mkdtemp()) / "Fund 87_Q1 2026_Quarterly report.pdf"
     shutil.copy(samples / "Fund 79_Q1 2026_Quarterly report.pdf", report)
     r = process_path(report, allow_duplicate=True)
@@ -1058,7 +1058,7 @@ def manual_entry(samples: Path) -> None:
                   for i in f87["issues"])
           and any(i["kind"] == "missing" and [x["id"] for x in i.get("files", [])]
                   == [r["submission_id"]] for i in f87["issues"]),
-          "a whole-fund report asks for Lam's commitment; missing figures offer a re-read of the file")
+          "a whole-fund report asks for our commitment; missing figures offer a re-read of the file")
     rr = client.post(f"/api/submissions/{r['submission_id']}/reread")
     check(rr.status_code == 200 and db.get_submission(r["submission_id"])["revision"] == 2,
           "a file on record can be re-read with today's reading")
@@ -1228,7 +1228,7 @@ def portfolio_summary() -> None:
              "Fund 95,,Fund 95,LP,2021,8 ,$80.0M,$90.0M,$2.0M,$1.8M,$1.9M,$0.0M\n"
              ",,Total,,,,$230.0M,$300.0M,$8.0M,$6.8M,$7.4M,$1.0M\n"
              "Cell References,,$B$2,$B$10,,,,$B$9,$B$8,$F$14,$G$14,$E$14\n"
-             ",,,,,,,,,,Lam's Total,Lam's\n"
+             ",,,,,,,,,,Acme Capital's Total,Acme Capital's\n"
              "Worksheet Reference,,Company,Theme,Operating Status,Current/Impaired/Exit,Impairment Date,"
              "Round,Investment Date,Pre-Money Val,Investment,Ownership,Estimated FMV,Gain (%),Book Value,Proceeds,Impairment\n"
              "Company 94A,,Company 94A,Semi,Active,Current,,Seed,Sep 2022,$30.0,$2.0,6.82%,$3.0,50.0%,$2.0,,\n"

@@ -1,11 +1,11 @@
-"""Lam Capital's "Investment Portfolio" report (e.g. "Investment Portfolio Jun'26").
+"""The team's "Investment Portfolio" report (e.g. "Investment Portfolio Jun'26").
 
-One sheet per fund in Lam's layout — Investment Name, Type, Current / Most
+One sheet per fund in the team's layout — Investment Name, Type, Current / Most
 Recent Round, Vintage, Fund Size, Commitment, Future Draw, Region / Sector,
 Investment Balance, Drawn to Date, Distribution to Date, the fund's Latest
 Stats (date, # of investments, cost, value, gain %) and its dated "Invested"
 history — one per direct investment, and a "Summary-Cash Flows" sheet whose
-cells reference them exactly as Lam's workbook does ($B$2, $B$3, $B$10, ...).
+cells reference them exactly as the team's workbook does ($B$2, $B$3, $B$10, ...).
 
 Figures come from approved values only:
 
@@ -674,8 +674,8 @@ def _fund(name: str, quarters: list[dict], det: dict, prof: dict, facts: dict,
           calls: list[dict], until: int, waiting: Optional[list[dict]] = None,
           ctx: Optional[dict] = None) -> dict[str, Any]:
     ctx = ctx or {"files": [], "own_statement": False, "rf_trusted": {}, "names": {}}
-    # whole-fund reports only (no statement of Lam's own, none unread — an unread
-    # scan may be Lam's statement): Lam's share needs Lam's commitment
+    # whole-fund reports only (no statement of our own, none unread — an unread
+    # scan may be our statement): our share needs our commitment
     whole_fund = ([x["id"] for x in ctx["files"] if x["report_type"] == "fund_financials"]
                   if not ctx["own_statement"] and not ctx.get("unread") else [])
     ctx = {**ctx, "whole_fund": whole_fund}
@@ -852,7 +852,7 @@ def _fund(name: str, quarters: list[dict], det: dict, prof: dict, facts: dict,
         "details": det, "sources": src, "estimated": sorted(estimated),
         "superseded": superseded,
         "files": ctx["files"],
-        # whole-fund reports only: Lam's share needs Lam's commitment, then a re-read
+        # whole-fund reports only: our share needs our commitment, then a re-read
         "fund_level_ids": whole_fund,
         "removable": not ctx["files"] and not quarters and commitment is None and drawn is None,
         "issues": _fund_issues({"commitment": commitment, "investment_balance": balance,
@@ -901,8 +901,8 @@ def _fund_issues(values: dict, estimated: set, src: dict, mismatches: list,
     if fund_level and values.get("commitment") is None:
         out.append({"kind": "commitment", "reread_ids": fund_level,
                     "message": f"{name}'s report{'s' if len(fund_level) > 1 else ''} cover"
-                               f"{'' if len(fund_level) > 1 else 's'} the whole fund — Lam's own "
-                               "row isn't in it. Enter Lam's commitment to the fund: Lam's share "
+                               f"{'' if len(fund_level) > 1 else 's'} the whole fund — our own "
+                               "row isn't in it. Enter our commitment to the fund: our share "
                                "is then worked out from the report (it's re-read for you)"})
     missing = [f for f, _l in _FUND_FIGURES if values.get(f) is None and f not in pending]
     if missing:
@@ -1104,7 +1104,7 @@ def _company(name: str, det: dict, facts: dict, calls: list[dict], until: int,
         "removable": not files and total is None and value is None,
         "issues": ([] if total is not None else [
             {"kind": "missing", "field": "total_invested",
-             "message": "Lam's holding record — Total Investment to Date, round, theme, status — "
+             "message": "Our holding record — Total Investment to Date, round, theme, status — "
                         "isn't in the company's own statements; enter it once in its details"}])
         + ([{"kind": "missing", "field": "exit_proceeds",
              "message": "Exit proceeds: enter them in the company's details"}]
@@ -1332,7 +1332,7 @@ def summary(as_of: Optional[str] = None, rep: Optional[dict] = None) -> dict[str
 
 
 # --------------------------------------------------------------------------
-# Workbook export — Lam's layout
+# Workbook export — the team's layout
 # --------------------------------------------------------------------------
 _M = Decimal(1_000_000)
 _FMT_M3 = '"$"#,##0.000'
@@ -1380,7 +1380,7 @@ def workbook(as_of: Optional[str] = None) -> tuple[bytes, str]:
     rep = report(as_of)
     bold = Font(bold=True)
     head = Font(bold=True, underline="single")
-    key_fill = PatternFill("solid", fgColor="FFFF00")     # Lam marks quarterly updates in yellow
+    key_fill = PatternFill("solid", fgColor="FFFF00")     # the team marks quarterly updates in yellow
     bal_fill = PatternFill("solid", fgColor="BDD7EE")
     box = Border(*(Side(style="thin"),) * 4)
     wb = Workbook()
@@ -1610,7 +1610,7 @@ def _invested_rows(ws, rows: list[dict], start: int, fill) -> None:
 
 
 def _summary(ws, rep: dict, names: dict[str, str]) -> None:
-    """Lam's "Summary-Cash Flows": every figure a reference into the entity sheets."""
+    """The team's "Summary-Cash Flows": every figure a reference into the entity sheets."""
     from openpyxl.styles import Font
     bold = Font(bold=True)
     r = 3
@@ -1739,14 +1739,14 @@ _HOLDING_ALIASES = {
     "company": "name", "portfolio company": "name", "entity": "name", "name": "name",
     "cost": "total_invested", "investment cost": "total_invested", "cost basis": "total_invested",
     "total invested": "total_invested", "investment": "total_invested",
-    "total investment": "total_invested", "lam s total investment": "total_invested",
+    "total investment": "total_invested",
     "fair value": "total_value", "fmv": "total_value", "value": "total_value",
     "latest fmv": "total_value", "estimated fmv": "total_value",
     "round": "current_round", "current round": "current_round",
     "most recent round": "current_round", "investment date": "last_investment_date",
     "last investment date": "last_investment_date", "status": "operating_status",
     "current impaired exit": "holding_status", "impairment date": "impairment_date",
-    "ownership": "ownership_pct", "lam s ownership": "ownership_pct",
+    "ownership": "ownership_pct",
     "group": "portfolio_group", "portfolio": "portfolio_group",
     "impairment": "impairment", "book value": "book_value", "type": "investment_type",
     "projected": "projected_investment", "exit date": "exit_date", "exit value": "exit_value",
@@ -1777,6 +1777,16 @@ _PLAIN_AMOUNT = re.compile(r"^[\s$€£(),.\-\d]+$")
 def _holding_key(text: str) -> str:
     t = _IN_MILLIONS.sub("", _IN_THOUSANDS.sub("", str(text or "")))
     return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+
+
+# a column named for its holder ("Acme's Total Investment", "Acme Capital's
+# Ownership") reads as the plain field
+_HOLDER = re.compile(r"^(?:[a-z0-9]+ ){0,2}[a-z0-9]+ s ")
+
+
+def _holding_field(known: dict[str, str], text: str) -> Optional[str]:
+    key = _holding_key(text)
+    return known.get(key) or known.get(_HOLDER.sub("", key, count=1))
 
 
 def _holding_columns(kind: str) -> dict[str, str]:
@@ -1831,7 +1841,7 @@ def _block_columns(header: list[Any], kind: str) -> tuple[dict[int, tuple[str, D
             year = int(m.group(2)) + (2000 if len(m.group(2)) == 2 else 0)
             nav_cols[i] = (year, int(m.group(1)))       # the latest quarter's NAV is the balance
             continue
-        key = known.get(_holding_key(text))
+        key = _holding_field(known, text)
         if kind == "fund" and text.strip() in ("#", "$"):        # Investments to Date: # | $
             key = "stats_count" if text.strip() == "#" else "stats_cost"
         if key is None or key in {k for k, _s in columns.values()}:

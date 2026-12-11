@@ -176,7 +176,7 @@ audit = Table(
 )
 
 # --------------------------------------------------------------------------
-# Investment read-model (ported from the lam-fund-intelligence schema).
+# Investment read-model (ported from an earlier fund-intelligence schema).
 # These are a projection of TRUSTED facts (auto+confirmed), rebuilt on demand,
 # so they always agree with the reviewed data and never drift.
 # --------------------------------------------------------------------------
@@ -1171,7 +1171,7 @@ def dashboard_summary() -> dict[str, Any]:
 
 
 # --------------------------------------------------------------------------
-# Investment read-model projection (lam-fund-intelligence shape)
+# Investment read-model projection (fund-intelligence shape)
 # --------------------------------------------------------------------------
 _QUARTER_KEYS = ("beginning_balance", "funding", "equity_income_loss",
                  "return_of_capital", "dividends", "other", "investment_mtm",

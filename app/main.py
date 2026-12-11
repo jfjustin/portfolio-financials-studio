@@ -275,7 +275,7 @@ def performance_summary():
 @app.get("/api/direct-investments")
 def direct_investment_report(year: Optional[int] = None, start: Optional[str] = None,
                              end: Optional[str] = None):
-    """Lam's "Direct Investment Financials": Budget | Actual per company and
+    """The team's "Direct Investment Financials": Budget | Actual per company and
     quarter; with start and end quarters, one more column over that range."""
     try:
         return direct_investments.report(year, start, end)
@@ -383,7 +383,7 @@ async def add_value_to_submission(sub_id: int, request: Request):
 @app.get("/api/exports/direct-investment-financials.xlsx")
 def export_direct_investments(year: Optional[int] = None, quarter: Optional[int] = None,
                               start: Optional[str] = None, end: Optional[str] = None):
-    """The "Direct Investment Financials Qn YYYY" workbook in Lam's layout."""
+    """The "Direct Investment Financials Qn YYYY" workbook in the team's layout."""
     if quarter is not None and quarter not in (1, 2, 3, 4):
         raise HTTPException(400, "quarter must be 1-4")
     try:
@@ -400,7 +400,7 @@ def export_direct_investments(year: Optional[int] = None, quarter: Optional[int]
 def portfolio_report(as_of: Optional[str] = None, vintage_from: Optional[int] = None,
                      vintage_to: Optional[int] = None, start: Optional[str] = None,
                      end: Optional[str] = None):
-    """Lam's "Investment Portfolio": funds and direct investments as of a quarter;
+    """The team's "Investment Portfolio": funds and direct investments as of a quarter;
     with vintage years, only those first invested in within them; with a start
     and end quarter, each entity's activity within that window."""
     for q in (as_of, start, end):
@@ -569,7 +569,7 @@ def delete_portfolio_entity(entity: str, request: Request):
 
 @app.get("/api/exports/investment-portfolio.xlsx")
 def export_portfolio(as_of: Optional[str] = None):
-    """The "Investment Portfolio <Mon'YY>" workbook in Lam's layout."""
+    """The "Investment Portfolio <Mon'YY>" workbook in the team's layout."""
     if as_of and not re.fullmatch(r"20\d{2}-Q[1-4]", as_of):
         raise HTTPException(400, "as_of must be a quarter, e.g. 2026-Q2")
     data, name = portfolio.workbook(as_of)

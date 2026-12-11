@@ -59,7 +59,7 @@ def assemble(raw_items: list[RawItem], text_blob: str, filename: str,
         rt_key, rt_conf = guess_report_type(text_blob, filename)
         if classified["entity_kind"] == "direct_investment":
             # "Company X" / "Note X": the company's own statements, unless the file
-            # reads as a valuation of Lam's holding (cost basis, fair value, ownership)
+            # reads as a valuation of our holding (cost basis, fair value, ownership)
             scores = report_type_scores(text_blob, filename)
             rt_key = ("direct_investment"
                       if scores["direct_investment"] > scores["company_financials"]

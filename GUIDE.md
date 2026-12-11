@@ -119,7 +119,7 @@ The header also shows the submission's **period and fiscal-year badge** (e.g.
 ### ④ Read the results
 Scroll the dashboard top-to-bottom:
 - **KPI tiles** — files ingested, trusted data points, entities, values to review.
-- **Lam Capital Overall Performance** — TVPI, DPI, IRR, and current NAV across
+- **Overall Performance** — TVPI, DPI, IRR, and current NAV across
   all funds (see §4c).
 - **Direct Investments** — one row per company: cost, FMV, book value,
   unrealized gain/(loss), MOIC, ownership.
@@ -143,7 +143,7 @@ Scroll the dashboard top-to-bottom:
 - **For BI tools (Fabric / Power BI)** — use the versioned export tables instead
   of the ad-hoc CSVs; see §5b below.
 - **Download xlsx** on the *Direct Investment Financials* and *Investment Portfolio*
-  cards — Lam's two quarterly workbooks, in Lam's layout (§4d).
+  cards — the team's two quarterly workbooks, in the team's own layout (§4d).
 
 ### ⑤b Feeding a BI tool (Fabric, Power BI, Excel)
 
@@ -266,7 +266,7 @@ Q1'26, then *Preset → Last 12 months*, then *from* Nov'25 *to* Feb'26 — Comp
 quarter-only statement can't be split), **Roll-forward**, **Charts**, and the two exports. Finish with **Delete…** on one file
 or entity, and **Clear data** to start over.
 
-## 4c. Lam Capital Overall Performance (TVPI / DPI / IRR)
+## 4c. Overall Performance (TVPI / DPI / IRR)
 
 Above the trend chart, three ratios summarize the whole fund portfolio:
 
@@ -321,7 +321,7 @@ net burn $360K/month (10 months).
 4. For direct investments, enter theme, round, total invested, projected investment,
    status and, once exited, the exit date, value and proceeds.
 5. Pick the quarter and **Download xlsx**: per-fund and per-company sheets plus the
-   Summary-Cash Flows sheet that references them, as in Lam's workbook.
+   Summary-Cash Flows sheet that references them, as in the team's workbook.
 
 **Portfolio Summary** (same quarter as the Investment Portfolio card; also the workbook's
 *Dashboard* sheet)
@@ -540,7 +540,7 @@ Nothing is guessed. Each card lists what needs a person under **Needs attention*
 - **estimate** — built from only the quarters on file; a statement with the
   since-inception figure replaces it.
 - **needs commitment** — the fund's only file is a whole-fund report, with no row for
-  Lam. Enter Lam's commitment in the fund's details; the report is re-read and Lam's
+  us. Enter our commitment in the fund's details; the report is re-read and our
   share worked out from it (for review).
 - **unread** — nothing could be read from a file (e.g. a scan with no vision model).
 
@@ -622,7 +622,7 @@ scanned PDF. The model is told:
 - **To copy the printed lines** that make up each field. The app parses and
   sums them; the model does no arithmetic.
 
-Each value shows which column and period it came from (e.g. *[Lam Research |
+Each value shows which column and period it came from (e.g. *[Example Holdings |
 Q1, 2026]*). It is flagged `llm_suggested`, gets `parser_agrees` when the
 parser read the same number, and always goes to review.
 
